@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#fcebd3">
+  <meta name="description" content="נחש את המילה: משחק ניחוש מילים בעברית. חמש אותיות, שישה ניסיונות, רצף בלי סוף.">
+  <title>נחש את המילה</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preload" href="fonts/Rubik.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+
+    <section id="screen-home" class="screen active" aria-label="מסך הבית">
+      <div class="home-top">
+        <button class="icon-btn" id="btn-settings-home" aria-label="הגדרות">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-help-home" aria-label="איך משחקים">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M8.6 8.6a3.5 3.5 0 1 1 5 3.2c-1 .5-1.6 1.3-1.6 2.4v.6"/><circle cx="12" cy="19" r=".6" fill="currentColor"/></svg>
+        </button>
+      </div>
+
+      <div class="home-body">
+        <div class="logo" id="logo" role="img" aria-label="נחש את המילה"></div>
+        <p class="tagline">חמש אותיות, שישה ניסיונות. כמה מילים ברצף תצליחו לנחש?</p>
+        <div class="home-record">
+          <div class="chip"><span class="chip-label">רצף נוכחי</span><span class="chip-value" id="home-streak">0</span></div>
+          <div class="chip chip-best"><span class="chip-label">השיא שלי</span><span class="chip-value" id="home-best">0</span></div>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button class="btn btn-green" id="btn-play">שחק</button>
+        <button class="btn btn-quiet" id="btn-stats-home">סטטיסטיקה</button>
+      </div>
+    </section>
+
+    <section id="screen-game" class="screen" aria-label="משחק">
+      <header class="game-header">
+        <button class="icon-btn" id="btn-home" aria-label="חזרה למסך הבית">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
+        </button>
+        <div class="chips">
+          <div class="chip"><span class="chip-label">רצף נוכחי</span><span class="chip-value" id="streak">0</span></div>
+          <div class="chip chip-best"><span class="chip-label">השיא שלי</span><span class="chip-value" id="best">0</span></div>
+        </div>
+        <button class="icon-btn" id="btn-stats" aria-label="סטטיסטיקה">
+          <svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="11" width="4.4" height="10" rx="2.2"/><rect x="9.8" y="3" width="4.4" height="18" rx="2.2"/><rect x="16.6" y="8" width="4.4" height="13" rx="2.2"/></svg>
+        </button>
+      </header>
+
+      <div class="board-wrap" id="board-wrap">
+        <div class="board" id="board" aria-live="polite"></div>
+      </div>
+
+      <div class="keyboard" id="keyboard" dir="ltr" aria-label="מקלדת"></div>
+
+      <div class="actions">
+        <button class="btn" id="btn-submit" disabled>בדיקה</button>
+        <button class="hint-btn" id="btn-hint" aria-label="רמז">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="rgba(255,255,255,.25)"/></svg>
+          <span class="hint-badge" id="hint-count">3</span>
+        </button>
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="assertive"></div>
+  <div id="modal-root"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/words.js"></script>
+  <script src="js/ads.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

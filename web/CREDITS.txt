@@ -1,0 +1,7 @@
+נחש את המילה © ספיר הפקות בע"מ
+
+גופן: Rubik, The Rubik Project Authors, רישיון SIL Open Font License 1.1 (fonts/OFL.txt)
+
+מילון בדיקת הניחושים (js/words.js, השדה v) נגזר מרשימות המילים של wordfreq
+מאת Robyn Speer, ברישיון Creative Commons Attribution-ShareAlike 4.0:
+https://github.com/rspeer/wordfreq
