@@ -104,7 +104,7 @@ final class AdsManager: NSObject {
         sdkStarted = true
 
         let configuration = MobileAds.shared.requestConfiguration
-        configuration.maxAdContentRating = Self.rating(AdsConfig.maxAdContentRating)
+        Self.applyRating(AdsConfig.maxAdContentRating, to: configuration)
         if AdsConfig.childDirected {
             configuration.tagForChildDirectedTreatment = true
         }
@@ -119,12 +119,13 @@ final class AdsManager: NSObject {
         }
     }
 
-    private static func rating(_ value: String) -> MaxAdContentRating {
+    /// בלי לנקוב בשם הטיפוס, שהשתנה בין גרסאות ה-SDK
+    private static func applyRating(_ value: String, to configuration: RequestConfiguration) {
         switch value.uppercased() {
-        case "G": return .general
-        case "T": return .teen
-        case "MA": return .matureAudience
-        default: return .parentalGuidance
+        case "G": configuration.maxAdContentRating = .general
+        case "T": configuration.maxAdContentRating = .teen
+        case "MA": configuration.maxAdContentRating = .matureAudience
+        default: configuration.maxAdContentRating = .parentalGuidance
         }
     }
 

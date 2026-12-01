@@ -328,6 +328,7 @@ extension GameViewController: WKNavigationDelegate {
 }
 
 /// עטיפה דקה כדי להימנע מ-API שהוצא משימוש בגרסאות iOS שונות
+@MainActor
 enum AppStoreReview {
     static func request(in scene: UIWindowScene) {
         if #available(iOS 18.0, *) {
