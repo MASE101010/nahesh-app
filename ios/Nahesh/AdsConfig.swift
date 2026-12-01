@@ -17,15 +17,15 @@ import Foundation
 /// =====================================================================
 enum AdsConfig {
 
-    static let adsEnabled = false
+    static let adsEnabled = true
 
     /// מזהה האפליקציה (מכיל ~). נכתב גם ב-Info.plist תחת GADApplicationIdentifier
-    static let appID = "ca-app-pub-3940256099942544~1458002511"
+    static let appID = "ca-app-pub-4952145100186285~7046956663"
 
     /// מזהי יחידות מודעה (מכילים /)
-    static let bannerID = "ca-app-pub-3940256099942544/2435281174"
-    static let interstitialID = "ca-app-pub-3940256099942544/4411468910"
-    static let rewardedID = "ca-app-pub-3940256099942544/6978759866"
+    static let bannerID = "ca-app-pub-4952145100186285/6911225295"
+    static let interstitialID = "ca-app-pub-4952145100186285/2998407159"
+    static let rewardedID = "ca-app-pub-4952145100186285/5161536060"
 
     /// סוג יחידת הפרס ב-AdMob
     enum RewardedFormat { case rewarded, rewardedInterstitial }
