@@ -63,10 +63,10 @@ python -m http.server 8000
 הקוד כולל הסכמת משתמשים (GDPR), באנר, פרסומת מעבר ופרסומת פרס לרמזים ולניסיון נוסף.
 מזהה האפליקציה ומזהי היחידות (באנר, Interstitial, Rewarded interstitial) כבר מוזנים ב-`android/admob.properties`, והפרסומות מופעלות.
 
-מה שנשאר:
-1. ב-AdMob, בלשונית Privacy & messaging, ליצור הודעת GDPR (הקוד כבר מציג אותה למשתמשים באירופה).
-2. להעלות את הקובץ `store/app-ads.txt` לשורש האתר שמופיע בדף המפתח ב-Google Play (למשל `https://example.com/app-ads.txt`).
-3. אחרי שהאפליקציה בחנות, לקשר אותה ב-AdMob לדף שלה ב-Google Play.
+הודעת ההסכמה (GDPR) כבר נוצרה ופורסמה ב-AdMob עבור שתי האפליקציות, אנדרואיד ו-iOS, עם קישור למדיניות הפרטיות.
+הקובץ `app-ads.txt` מתפרסם מתיקיית `docs` בכתובת https://mase101010.github.io/nahesh-app/app-ads.txt.
+
+מה שנשאר: אחרי שהאפליקציה בחנות, לקשר אותה ב-AdMob לדף שלה ב-Google Play וב-App Store (באפליקציה ב-AdMob: Add shops).
 
 יחידת הפרס היא מסוג Rewarded interstitial. אם בעתיד תיצרו יחידה מסוג Rewarded, מחליפים את המזהה ומשנים ל-`REWARDED_FORMAT=rewarded`.
 גרסת הבדיקה (Debug) תמיד מציגה פרסומות בדיקה של גוגל, גם כשהמזהים האמיתיים מוזנים. אל תלחצו על פרסומות אמיתיות באפליקציה שלכם.
@@ -105,10 +105,12 @@ python -m http.server 8000
 בכל עדכון: מעלים את `CURRENT_PROJECT_VERSION` ב-1 ומעדכנים את `MARKETING_VERSION` בהגדרות ה-target.
 
 ### פרסומות ב-iPhone
-מזהי ה-iOS ב-AdMob שונים לגמרי ממזהי האנדרואיד. צריך ליצור ב-AdMob אפליקציה נוספת מסוג iOS, ובה 3 יחידות מודעה חדשות (Banner, Interstitial, Rewarded interstitial), ואז:
+מזהי ה-iOS ב-AdMob שונים לגמרי ממזהי האנדרואיד. אפליקציית ה-iOS ושלוש יחידות המודעה כבר נוצרו, והמזהים כבר מוזנים:
 
-1. ב-`ios/Nahesh/AdsConfig.swift`: להדביק את 4 המזהים ולשנות ל-`adsEnabled = true`.
-2. ב-`ios/Nahesh/Info.plist`: להדביק את אותו מזהה אפליקציה גם תחת `GADApplicationIdentifier`. חייב להיות זהה בדיוק.
+- אפליקציה: `ca-app-pub-4952145100186285~7046956663` (גם ב-`ios/Nahesh/AdsConfig.swift` וגם ב-`ios/Nahesh/Info.plist` תחת `GADApplicationIdentifier`, חייב להיות זהה בדיוק)
+- באנר: `ca-app-pub-4952145100186285/6911225295`
+- פרסומת מעבר: `ca-app-pub-4952145100186285/2998407159`
+- פרסומת פרס (Rewarded interstitial): `ca-app-pub-4952145100186285/5161536060`
 
 אם משהו לא תואם, או שנשארו מזהי בדיקה עם `adsEnabled = true`, האפליקציה מציגה בהפעלה הודעת שגיאה בעברית במקום לעלות עם פרסומות שבורות.
 
