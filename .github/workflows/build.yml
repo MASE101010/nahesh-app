@@ -30,8 +30,6 @@ jobs:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
-
       - name: Version
         id: v
         run: echo "name=$(tr -d '[:space:]' < version.txt)" >> $GITHUB_OUTPUT
