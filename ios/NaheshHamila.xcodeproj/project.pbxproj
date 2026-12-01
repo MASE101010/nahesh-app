@@ -15,7 +15,7 @@
 		A11CE0000000000000000005 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A11CE000000000000000000F /* PrivacyInfo.xcprivacy */; };
 		A11CE0000000000000000006 /* web in Resources */ = {isa = PBXBuildFile; fileRef = A11CE0000000000000000010 /* web */; };
 		A11CE0000000000000000007 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = A11CE0000000000000000023 /* GoogleMobileAds */; };
-		A11CE0000000000000000008 /* UserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = A11CE0000000000000000024 /* UserMessagingPlatform */; };
+		A11CE0000000000000000008 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = A11CE0000000000000000024 /* GoogleUserMessagingPlatform */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -36,7 +36,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A11CE0000000000000000007 /* GoogleMobileAds in Frameworks */,
-				A11CE0000000000000000008 /* UserMessagingPlatform in Frameworks */,
+				A11CE0000000000000000008 /* GoogleUserMessagingPlatform in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -92,7 +92,7 @@
 			name = NaheshHamila;
 			packageProductDependencies = (
 				A11CE0000000000000000023 /* GoogleMobileAds */,
-				A11CE0000000000000000024 /* UserMessagingPlatform */,
+				A11CE0000000000000000024 /* GoogleUserMessagingPlatform */,
 			);
 			productName = NaheshHamila;
 			productReference = A11CE0000000000000000011 /* NaheshHamila.app */;
@@ -320,10 +320,10 @@
 			package = A11CE0000000000000000021 /* XCRemoteSwiftPackageReference */;
 			productName = GoogleMobileAds;
 		};
-		A11CE0000000000000000024 /* UserMessagingPlatform */ = {
+		A11CE0000000000000000024 /* GoogleUserMessagingPlatform */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = A11CE0000000000000000022 /* XCRemoteSwiftPackageReference */;
-			productName = UserMessagingPlatform;
+			productName = GoogleUserMessagingPlatform;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};
