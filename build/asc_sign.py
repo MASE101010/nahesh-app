@@ -99,8 +99,8 @@ def create():
             'certificateType': 'DISTRIBUTION', 'csrContent': csr.public_bytes(serialization.Encoding.PEM).decode()}}})['data']
         cert_id = cert['id']
         der = base64.b64decode(cert['attributes']['certificateContent'])
-        p12 = pkcs12.serialize_key_and_certificates(b'nahesh', key, x509.load_der_x509_certificate(der), None,
-                                                    serialization.BestAvailableEncryption(b'nahesh-ci'))
+        p12 = pkcs12.serialize_key_and_certificates(b'mf', key, x509.load_der_x509_certificate(der), None,
+                                                    serialization.BestAvailableEncryption(b'mf-ci'))
         open(p12_p, 'wb').write(fernet().encrypt(p12))
         json.dump({'cert': cert_id}, open(meta_p, 'w'))
         with open(os.environ['GITHUB_OUTPUT'], 'a') as o:
@@ -111,7 +111,7 @@ def create():
     if 'profileContent' not in prof['attributes']:
         prof = call('GET', f"/profiles/{prof['id']}")['data']
     install_profile(prof['attributes']['profileContent'], prof['attributes']['uuid'])
-    outputs('nahesh-ci', prof['attributes']['uuid'])
+    outputs('mf-ci', prof['attributes']['uuid'])
     print('profile', PROFILE_NAME, prof['attributes']['uuid'])
 
 
