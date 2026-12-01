@@ -23,7 +23,9 @@ PROFILE_NAME = 'Nahesh AppStore'
 
 
 def fernet():
-    k = hashlib.sha256(('nahesh-signing|' + normalize(os.environ['ASC_KEY_P8'])).encode()).digest()
+    # אותו מפתח הצפנה כמו בשאר האפליקציות של החשבון: אפל מאפשרת תעודת הפצה אחת,
+    # ולכן כל האפליקציות חולקות את אותה תעודה שמאוחסנת מוצפנת ב-store/signing.
+    k = hashlib.sha256(('mf-signing|' + normalize(os.environ['ASC_KEY_P8'])).encode()).digest()
     return Fernet(base64.urlsafe_b64encode(k))
 
 
@@ -51,7 +53,13 @@ def call(method, path, body=None, ok=(200, 201, 204)):
 
 def bundle_id():
     bid = call('GET', f'/bundleIds?filter[identifier]={BUNDLE}')['data']
-    return next(b['id'] for b in bid if b['attributes']['identifier'] == BUNDLE)
+    for b in bid:
+        if b['attributes']['identifier'] == BUNDLE:
+            return b['id']
+    made = call('POST', '/bundleIds', {'data': {'type': 'bundleIds', 'attributes': {
+        'identifier': BUNDLE, 'name': 'Nahesh Hamila', 'platform': 'IOS'}}})['data']
+    print('registered bundle id', BUNDLE)
+    return made['id']
 
 
 def profile_for(cert_id, bid):
