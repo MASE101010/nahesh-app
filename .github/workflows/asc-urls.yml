@@ -1,0 +1,28 @@
+name: Update the App Store URLs (developer website)
+# משנה את Marketing URL ו-Support URL בדף החנות בלי להגיש גרסה חדשה.
+# נדרש כדי ש-AdMob ימצא את app-ads.txt בדומיין הנכון.
+on:
+  workflow_dispatch:
+    inputs:
+      marketing_url:
+        description: 'Marketing URL (the developer website shown on the App Store)'
+        default: 'https://sapirfamily.co.il/nahesh'
+      support_url:
+        description: 'Support URL'
+        default: 'https://sapirfamily.co.il/contact.html'
+
+jobs:
+  urls:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install pyjwt cryptography requests >/dev/null
+      - name: Update the store URLs
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 || secrets.APPSTORE_KEY_P8 }}
+          MARKETING_URL: ${{ inputs.marketing_url }}
+          SUPPORT_URL: ${{ inputs.support_url }}
+        run: python3 build/asc_urls.py

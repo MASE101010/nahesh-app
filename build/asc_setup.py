@@ -11,9 +11,10 @@ from p8 import normalize
 API = 'https://api.appstoreconnect.apple.com'
 BUNDLE = 'com.sapirproductions.nahesh'
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SITE = 'https://mase101010.github.io/nahesh-app/'
+# אתר המפתח חייב להיות דומיין שמגיש app-ads.txt בשורש, אחרת AdMob לא מאמת את האפליקציה
+SITE = 'https://sapirfamily.co.il/nahesh'
 PRIVACY = 'https://mase101010.github.io/nahesh-app/privacy.html'
-SUPPORT = SITE
+SUPPORT = 'https://sapirfamily.co.il/contact.html'
 REPORT = []
 
 
