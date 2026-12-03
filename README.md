@@ -64,9 +64,13 @@ python -m http.server 8000
 מזהה האפליקציה ומזהי היחידות (באנר, Interstitial, Rewarded interstitial) כבר מוזנים ב-`android/admob.properties`, והפרסומות מופעלות.
 
 הודעת ההסכמה (GDPR) כבר נוצרה ופורסמה ב-AdMob עבור שתי האפליקציות, אנדרואיד ו-iOS, עם קישור למדיניות הפרטיות.
-הקובץ `app-ads.txt` מתפרסם מתיקיית `docs` בכתובת https://mase101010.github.io/nahesh-app/app-ads.txt.
+שתי האפליקציות ב-AdMob כבר מקושרות לדפי החנות שלהן (Google Play ו-App Store), ב-4.12.26.
 
-מה שנשאר: אחרי שהאפליקציה בחנות, לקשר אותה ב-AdMob לדף שלה ב-Google Play וב-App Store (באפליקציה ב-AdMob: Add shops).
+`app-ads.txt` נסרק תמיד בשורש הדומיין שרשום כ"אתר המפתח" בדף החנות, ולא בנתיב פנימי.
+לכן האתר בדף של Google Play הוחלף ל-https://sapirfamily.co.il/nahesh, שמגיש את הקובץ בשורש ומאומת כבר ב-AdMob.
+בדף של App Store האתר עדיין https://mase101010.github.io/nahesh-app/, כי אפל לא מרשה לשנות Marketing URL בגרסה שכבר באוויר.
+בגרסה 1.0.1 זה ישתנה אוטומטית: `build/asc_setup.py` כבר מחזיק את הכתובת החדשה, ואפשר גם להריץ לבד את
+`gh workflow run asc-urls.yml` ברגע שיש גרסה בעריכה.
 
 יחידת הפרס היא מסוג Rewarded interstitial. אם בעתיד תיצרו יחידה מסוג Rewarded, מחליפים את המזהה ומשנים ל-`REWARDED_FORMAT=rewarded`.
 גרסת הבדיקה (Debug) תמיד מציגה פרסומות בדיקה של גוגל, גם כשהמזהים האמיתיים מוזנים. אל תלחצו על פרסומות אמיתיות באפליקציה שלכם.
